@@ -1,0 +1,35 @@
+name: site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "4,19,34,49 13-21 * * 1-5"   # وقت دوام السوق الأمريكي
+    - cron: "9 1-12/3,22 * * *"          # باقي اليوم
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      TZ: Asia/Baghdad
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: node phone/test.js
+      - run: python phone/build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,67 @@
+/* الألوان مأخوذة من بوابة عشتار: أزرق لازورد، ذهبي، وأبيض مزجج */
+@view-transition{navigation:auto}
+:root{--lapis:#143c86;--deep:#0c2a63;--gold:#f0b63f;--glaze:#fbfaf5;--ink:#14213d;--up:#08704f;--down:#b3263a;--line:#d9dce6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lapis);color:#fff;font:18px/1.75 "Segoe UI",Tahoma,sans-serif}
+main{max-width:1080px;margin:auto;padding:18px 20px 60px}
+h1,h2,h3{font-family:"Sakkal Majalla","Segoe UI",Tahoma,sans-serif;line-height:1.3;margin:0}
+h1{font-size:44px}h2{font-size:33px;margin-bottom:8px}h3{font-size:26px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:6px 13px;border-bottom:4px solid transparent}
+nav a:hover{border-color:#ffffff66}nav a.on{border-color:var(--gold);font-weight:600}
+section{background:var(--glaze);color:var(--ink);border-radius:4px;border-bottom:7px solid var(--gold);
+padding:22px 26px;margin:24px 0;overflow-x:auto}
+section a{color:var(--lapis)}
+table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:8px;border-bottom:1px solid var(--line)}
+.pick{background:#fdf1d3}.up{color:var(--up)}.down{color:var(--down)}
+.note{font-size:16px;color:#4a5674}main>.note{color:#d5def2}
+button,input,select,textarea{font:inherit;color:var(--ink);background:#fff;padding:8px 15px;border:1px solid #7f8bab;border-radius:4px}
+button{cursor:pointer;box-shadow:0 4px 0 #7f8bab;transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(4px);box-shadow:none}
+button.main{background:var(--gold);border-color:var(--gold);box-shadow:0 4px 0 #a97713;font-weight:600}
+button.main:active{box-shadow:none}
+:focus-visible{outline:3px solid #ff8f1f;outline-offset:2px}
+form{display:inline-block;margin:4px 0 8px 8px}.wide{display:block;margin:0}
+textarea{width:100%;margin-bottom:8px}
+article{border-top:1px solid var(--line);padding:14px 0}
+.tag{font:16px "Segoe UI",Tahoma;padding:2px 10px;background:#e8ebf3}.strong{background:#cdeadd}.weak{background:#f8d9dc}
+section.msg{background:#fdf1d3}
+.q,.a{white-space:pre-wrap;padding:12px 16px;margin:12px 0;border-radius:4px}.q{background:#e8ebf3}.a{background:#fdf1d3}
+#wait{display:none;position:fixed;inset:auto 0 0 0;background:var(--deep);text-align:center;padding:16px;border-top:4px solid var(--gold)}
+
+/* مدينة السوق */
+.city{position:relative;margin:14px 0 0}
+.city canvas{display:block;width:100%;height:480px;cursor:grab;touch-action:pan-y}
+.city canvas:active{cursor:grabbing}
+.city p{margin:0;max-width:62ch}
+.tabs{display:flex;gap:10px;margin:14px 0 0}
+.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);box-shadow:0 4px 0 #a97713}
+#tip{position:absolute;pointer-events:none;display:none;background:var(--glaze);color:var(--ink);padding:6px 13px;
+border-bottom:4px solid var(--gold);border-radius:4px;white-space:nowrap;transform:translate(-50%,-130%)}
+
+/* بطاقات تنقلب */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:18px;margin:16px 0 20px;perspective:1100px}
+.card{display:block;width:100%;height:190px;padding:0;border:0;box-shadow:none;background:none;transform-style:preserve-3d;
+transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.card:active{transform:none}.card[aria-expanded=true],.card[aria-expanded=true]:active{transform:rotateY(180deg)}
+.card span{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;
+align-items:center;padding:12px;border-radius:4px;background:var(--lapis);color:#fff;border-bottom:7px solid var(--gold)}
+.card .back{transform:rotateY(180deg);background:#fdf1d3;color:var(--ink);font-size:17px}
+.card b{font-size:36px;line-height:1.2}
+#ideas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+#ideas a{display:block;height:100%;padding:11px 14px;background:#e8ebf3;color:var(--ink);text-decoration:none;border-radius:4px}
+#ideas a:hover{background:#fdf1d3}
+section form{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center}section form.wide{display:block}
+td small{display:block;white-space:nowrap}td bdi{white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{padding:5px 13px;background:#e8ebf3;color:var(--ink);text-decoration:none;border-radius:4px}
+.chips a:hover{background:#fdf1d3}.alert{background:#fdf1d3;border-right:6px solid var(--gold);padding:10px 14px}
+.ticket{display:grid!important;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}.ticket label{display:block}
+.ticket select,.ticket input{width:100%;display:block}.ticket .full{grid-column:1/-1}.ticket button{justify-self:start}
+@media(max-width:640px){.ticket{grid-template-columns:1fr 1fr}.ticket label:first-child{grid-column:1/-1}.extra{display:none}td small{font-size:12px}
+.assets,.assets tbody{display:block}.assets tr{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;border-bottom:1px solid var(--line);padding:6px 0}
+.assets td,.assets th{border:0;padding:3px 2px}.assets .extra,.assets th.name{display:none}.assets td.name{grid-column:1/-1;font-size:17px}
+
+.cards{grid-template-columns:1fr 1fr;gap:12px}.card{height:150px}.card b{font-size:28px}.card .back{font-size:14px;line-height:1.5;padding:8px}
+h1{font-size:36px}section{padding:18px 16px}.city canvas{height:300px}td,th{padding:7px 4px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}@view-transition{navigation:none}}

@@ -1,0 +1,17 @@
+# ننشر بس اللي يحتاجه موقع التلفون. المحفظة والأسعار والأدوات تبقى بالجهاز.
+/*
+!/.gitignore
+!/.github/
+!/phone/
+!/prices.py
+!/strategy.py
+!/daily.py
+!/ideas.py
+!/paper.py
+!/app.py
+!/learn.html
+!/style.css
+!/ui.js
+!/markets.txt
+!/watchlist.txt
+__pycache__/

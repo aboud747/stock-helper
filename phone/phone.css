@@ -1,0 +1,10 @@
+/* إضافات نسخة التلفون: شريط جوه الشاشة مثل التطبيقات */
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header h1{font-size:34px}
+nav{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--deep);flex-wrap:nowrap;gap:0;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;max-width:130px;text-align:center;font-size:15px;padding:14px 2px 12px;border-bottom:0;border-top:4px solid transparent}
+nav a.on{color:var(--gold)}
+#msg{background:#fdf1d3}[hidden]{display:none!important}
+#install p{margin:8px 0 0}
+section button{margin:4px 0 8px 8px}
+section a.go{display:inline-block;padding:8px 15px;border-radius:4px;background:var(--gold);color:var(--ink);font-weight:600;text-decoration:none;box-shadow:0 4px 0 #a97713}
